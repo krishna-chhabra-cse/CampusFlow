@@ -1,0 +1,11 @@
+# Build output
+target/
+# Runtime files the app writes
+logs/
+snapshots/
+reports/
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store

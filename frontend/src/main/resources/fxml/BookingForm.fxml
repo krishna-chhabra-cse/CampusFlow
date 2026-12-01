@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.campus.client.controller.BookingFormController"
+      spacing="20.0" prefWidth="560.0" style="-fx-background-color: #FFFFFF;">
+    <padding>
+        <Insets bottom="28.0" left="28.0" right="28.0" top="28.0" />
+    </padding>
+
+    <!-- Header -->
+    <VBox spacing="6.0">
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <Label text="📅" style="-fx-font-size: 22px;" />
+            <Label text="Campus Resource Reservation" styleClass="card-title" />
+        </HBox>
+        <Label text="Transactional row-lock ensures zero double-booking overlaps." styleClass="card-subtitle" />
+    </VBox>
+
+    <Separator opacity="0.5" />
+
+    <!-- Resource Summary Card (Modern Indigo Tint) -->
+    <VBox spacing="8.0" style="-fx-background-color: #EEF2FF; -fx-padding: 16px; -fx-background-radius: 12px; -fx-border-color: #C7D2FE; -fx-border-radius: 12px; -fx-border-width: 1px;">
+        <Label fx:id="resourceNameLabel" text="Selected Resource: [Loading...]" style="-fx-font-weight: 800; -fx-text-fill: #3730A3; -fx-font-size: 15px;" />
+        <Label fx:id="resourceDetailsLabel" text="Category | Location | Capacity" style="-fx-text-fill: #4F46E5; -fx-font-size: 12px; -fx-font-weight: 600;" />
+    </VBox>
+
+    <!-- Form Inputs -->
+    <VBox spacing="16.0">
+        <VBox spacing="6.0">
+            <Label text="Event / Session Purpose:" style="-fx-font-weight: 700; -fx-font-size: 12px; -fx-text-fill: #334155;" />
+            <TextField fx:id="purposeField" promptText="e.g. CS501 AI Robotics Lab Practical Workshop" prefHeight="42.0" />
+        </VBox>
+
+        <HBox spacing="14.0">
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="Reservation Date:" style="-fx-font-weight: 700; -fx-font-size: 12px; -fx-text-fill: #334155;" />
+                <DatePicker fx:id="bookingDatePicker" maxWidth="Infinity" prefHeight="42.0" />
+            </VBox>
+
+            <VBox spacing="6.0" prefWidth="150.0">
+                <Label text="Expected Attendees:" style="-fx-font-weight: 700; -fx-font-size: 12px; -fx-text-fill: #334155;" />
+                <TextField fx:id="attendeesField" text="25" prefHeight="42.0" />
+            </VBox>
+        </HBox>
+
+        <HBox spacing="14.0">
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="Start Time:" style="-fx-font-weight: 700; -fx-font-size: 12px; -fx-text-fill: #334155;" />
+                <ComboBox fx:id="startComboBox" maxWidth="Infinity" prefHeight="42.0" />
+            </VBox>
+
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label text="End Time:" style="-fx-font-weight: 700; -fx-font-size: 12px; -fx-text-fill: #334155;" />
+                <ComboBox fx:id="endComboBox" maxWidth="Infinity" prefHeight="42.0" />
+            </VBox>
+        </HBox>
+
+        <VBox style="-fx-background-color: #FEF3C7; -fx-padding: 10px 14px; -fx-background-radius: 8px;">
+            <Label fx:id="approvalNoticeLabel" wrapText="true"
+                   text="⚠️ SLA Policy: Requires supervisor approval. Unreviewed requests automatically escalate to the HOD."
+                   style="-fx-text-fill: #92400E; -fx-font-size: 11px; -fx-font-weight: 600;" />
+        </VBox>
+    </VBox>
+
+    <Separator opacity="0.5" />
+
+    <!-- Action Buttons -->
+    <HBox spacing="12.0" alignment="CENTER_RIGHT">
+        <Button text="Cancel" onAction="#handleCancel" styleClass="btn-outline" prefHeight="40.0" />
+        <Button fx:id="submitButton" text="Confirm &amp; Submit Reservation" onAction="#handleSubmit" styleClass="btn-primary" prefHeight="40.0" />
+    </HBox>
+</VBox>

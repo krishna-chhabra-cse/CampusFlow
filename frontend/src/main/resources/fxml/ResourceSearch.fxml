@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.campus.client.controller.ResourceSearchController"
+      spacing="18.0" style="-fx-background-color: transparent;">
+    <padding>
+        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+    </padding>
+
+    <!-- Header & Filter Card -->
+    <VBox spacing="18.0" styleClass="card">
+        <HBox alignment="CENTER_LEFT" spacing="14.0">
+            <VBox HBox.hgrow="ALWAYS" spacing="4.0">
+                <Label text="Resource Discovery &amp; Atomic Conflict Prevention" styleClass="card-title" />
+                <Label text="Explore real-time free slots across laboratories, seminar halls, smart classrooms, and compute nodes."
+                       styleClass="card-subtitle" />
+            </VBox>
+            <Button text="✨ AI Best-Fit Candidate" onAction="#handleRecommendBestFit" styleClass="btn-outline" />
+        </HBox>
+
+        <Separator opacity="0.4" />
+
+        <!-- Search Bar & Filters Grid (Section 5 Requirements) -->
+        <VBox spacing="12.0">
+            <!-- Row 1: Keyword search across resource name, location, equipment -->
+            <HBox spacing="12.0" alignment="CENTER_LEFT">
+                <TextField fx:id="keywordField" promptText="🔍 Search by resource name, location or equipment (e.g. AI Lab, Projector, RTX)..."
+                           HBox.hgrow="ALWAYS" prefHeight="42.0" />
+                <Button text="Filter" onAction="#handleSearch" styleClass="btn-primary" prefHeight="42.0" prefWidth="100.0" />
+                <Button text="Reset Filters" onAction="#handleResetFilters" styleClass="btn-outline" prefHeight="42.0" />
+            </HBox>
+
+            <!-- Row 2: Category, Date, Start Time, End Time, Min Capacity, Availability Status -->
+            <GridPane hgap="12.0" vgap="6.0">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="20.0" />
+                    <ColumnConstraints percentWidth="20.0" />
+                    <ColumnConstraints percentWidth="15.0" />
+                    <ColumnConstraints percentWidth="15.0" />
+                    <ColumnConstraints percentWidth="15.0" />
+                    <ColumnConstraints percentWidth="15.0" />
+                </columnConstraints>
+
+                <!-- Labels -->
+                <Label text="Category" style="-fx-font-weight: 700; -fx-text-fill: #475569; -fx-font-size: 11px;" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Label text="Reservation Date" style="-fx-font-weight: 700; -fx-text-fill: #475569; -fx-font-size: 11px;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Label text="Start Time" style="-fx-font-weight: 700; -fx-text-fill: #475569; -fx-font-size: 11px;" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <Label text="End Time" style="-fx-font-weight: 700; -fx-text-fill: #475569; -fx-font-size: 11px;" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                <Label text="Min Capacity" style="-fx-font-weight: 700; -fx-text-fill: #475569; -fx-font-size: 11px;" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+                <Label text="Availability Status" style="-fx-font-weight: 700; -fx-text-fill: #475569; -fx-font-size: 11px;" GridPane.columnIndex="5" GridPane.rowIndex="0" />
+
+                <!-- Controls -->
+                <ComboBox fx:id="typeComboBox" maxWidth="Infinity" promptText="All Categories" prefHeight="40.0" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <DatePicker fx:id="datePicker" maxWidth="Infinity" prefHeight="40.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <ComboBox fx:id="startTimeComboBox" maxWidth="Infinity" prefHeight="40.0" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <ComboBox fx:id="endTimeComboBox" maxWidth="Infinity" prefHeight="40.0" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                <TextField fx:id="minCapacityField" promptText="e.g. 25" maxWidth="Infinity" prefHeight="40.0" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+                <ComboBox fx:id="availabilityComboBox" maxWidth="Infinity" promptText="All" prefHeight="40.0" GridPane.columnIndex="5" GridPane.rowIndex="1" />
+            </GridPane>
+        </VBox>
+    </VBox>
+
+    <!-- Results Table Card -->
+    <VBox spacing="14.0" VBox.vgrow="ALWAYS" styleClass="card">
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label text="Campus Resource Inventory" styleClass="card-title" />
+                <Label text="Select any resource to view full specifications or submit an instant reservation request." styleClass="card-subtitle" />
+            </VBox>
+            <Button fx:id="viewDetailsButton" text="👁 View Details" onAction="#handleViewDetails" styleClass="btn-outline" disable="true" />
+            <Button fx:id="bookSelectedButton" text="➜ Reserve Selected Resource" onAction="#handleBookSelected" styleClass="btn-success" disable="true" />
+        </HBox>
+
+        <TableView fx:id="resourceTable" VBox.vgrow="ALWAYS" prefHeight="380.0">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50.0" />
+                <TableColumn fx:id="colName" text="RESOURCE NAME" prefWidth="230.0" />
+                <TableColumn fx:id="colType" text="CATEGORY" prefWidth="130.0" />
+                <TableColumn fx:id="colLocation" text="LOCATION" prefWidth="190.0" />
+                <TableColumn fx:id="colCapacity" text="CAPACITY" prefWidth="85.0" />
+                <TableColumn fx:id="colApproval" text="APPROVAL REQ." prefWidth="120.0" />
+                <TableColumn fx:id="colStatus" text="STATUS" prefWidth="130.0" />
+                <TableColumn fx:id="colEquipment" text="EQUIPMENT / SPECS" prefWidth="260.0" />
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

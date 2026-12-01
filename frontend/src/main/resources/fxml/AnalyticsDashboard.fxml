@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.campus.client.controller.AnalyticsDashboardController"
+      spacing="18.0" style="-fx-background-color: transparent;">
+    <padding>
+        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+    </padding>
+
+    <!-- Header Card -->
+    <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="card">
+        <VBox HBox.hgrow="ALWAYS" spacing="4.0">
+            <Label text="Executive Analytics &amp; Snapshot Center" styleClass="card-title" />
+            <Label text="Real-time resource utilization, SLA breaches, and object serialization backup controls."
+                   styleClass="card-subtitle" />
+        </VBox>
+        <Button text="📦 Serialize Snapshot (.ser) [Topic 9]" onAction="#handleSaveSnapshot" styleClass="btn-primary" />
+        <Button text="⤓ Export Bookings CSV [Topic 8]" onAction="#handleExportCsv" styleClass="btn-outline" />
+        <Button text="⟳ Refresh" onAction="#handleRefresh" styleClass="btn-outline" />
+    </HBox>
+
+    <!-- KPI Metric Cards Grid -->
+    <HBox spacing="16.0">
+        <!-- Card 1: Total -->
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="metric-card">
+            <Label text="TOTAL BOOKINGS" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #64748B; -fx-letter-spacing: 0.5px;" />
+            <Label fx:id="totalBookingsLabel" text="0" styleClass="metric-number" style="-fx-text-fill: #0F172A;" />
+            <Label text="Across all campus spaces" style="-fx-font-size: 11px; -fx-text-fill: #94A3B8;" />
+        </VBox>
+
+        <!-- Card 2: Confirmed -->
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="metric-card" style="-fx-border-color: #BBF7D0;">
+            <Label text="CONFIRMED" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #15803D; -fx-letter-spacing: 0.5px;" />
+            <Label fx:id="confirmedLabel" text="0" styleClass="metric-number" style="-fx-text-fill: #16A34A;" />
+            <Label text="Active verified reservations" style="-fx-font-size: 11px; -fx-text-fill: #86EFAC;" />
+        </VBox>
+
+        <!-- Card 3: Pending -->
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="metric-card" style="-fx-border-color: #FDE68A;">
+            <Label text="PENDING APPROVAL" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #B45309; -fx-letter-spacing: 0.5px;" />
+            <Label fx:id="pendingLabel" text="0" styleClass="metric-number" style="-fx-text-fill: #D97706;" />
+            <Label text="Awaiting supervisor review" style="-fx-font-size: 11px; -fx-text-fill: #FCD34D;" />
+        </VBox>
+
+        <!-- Card 4: SLA Escalated -->
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="metric-card" style="-fx-border-color: #FECDD3;">
+            <Label text="SLA ESCALATED" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #B91C1C; -fx-letter-spacing: 0.5px;" />
+            <Label fx:id="escalatedLabel" text="0" styleClass="metric-number" style="-fx-text-fill: #DC2626;" />
+            <Label text="Breached SLA -> Escalated to HOD" style="-fx-font-size: 11px; -fx-text-fill: #FDA4AF;" />
+        </VBox>
+    </HBox>
+
+    <!-- Utilization & Serialization Panel -->
+    <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+        <!-- Resource Utilization List -->
+        <VBox spacing="12.0" HBox.hgrow="ALWAYS" styleClass="card">
+            <Label text="Resource Demand &amp; Utilization Breakdown" styleClass="card-title" />
+            <ListView fx:id="utilizationListView" VBox.vgrow="ALWAYS" prefHeight="250.0" />
+        </VBox>
+
+        <!-- Topic 9 Snapshot Documentation -->
+        <VBox spacing="14.0" prefWidth="400.0" styleClass="card">
+            <Label text="Object Serialization &amp; Snapshots" styleClass="card-title" />
+            <Label text="Demonstrates Topic 9: Object Serialization and Deserialization using ObjectOutputStream and ObjectInputStream."
+                   wrapText="true" style="-fx-text-fill: #475569; -fx-font-size: 12px; -fx-line-spacing: 3px;" />
+            
+            <VBox spacing="8.0" style="-fx-background-color: #F8FAFC; -fx-padding: 14px; -fx-background-radius: 10px; -fx-border-color: #E2E8F0; -fx-border-radius: 10px; -fx-border-width: 1px;">
+                <Label text="• Class: BookingReportSnapshot (implements Serializable)" style="-fx-font-size: 11px; -fx-text-fill: #334155; -fx-font-weight: 600;" />
+                <Label text="• Storage: Saved as binary .ser file under ./snapshots/" style="-fx-font-size: 11px; -fx-text-fill: #334155; -fx-font-weight: 600;" />
+                <Label text="• Integrity: Validated via serialVersionUID = 1001L" style="-fx-font-size: 11px; -fx-text-fill: #334155; -fx-font-weight: 600;" />
+            </VBox>
+
+            <Separator opacity="0.5" />
+            <Label fx:id="snapshotStatusLabel" text="✓ Ready to create serialized backup snapshot."
+                   wrapText="true" style="-fx-text-fill: #059669; -fx-font-size: 12px; -fx-font-weight: 600;" />
+        </VBox>
+    </HBox>
+</VBox>

@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+  SettingsPage.fxml — Modern Profile & Settings
+  Loaded programmatically as an embedded view inside each dashboard's contentArea StackPane.
+  Controller: SettingsController
+-->
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.campus.client.controller.SettingsController"
+      spacing="0" styleClass="settings-root">
+
+    <!-- ===================================================
+         LEFT: Settings Navigation Panel
+         =================================================== -->
+    <VBox prefWidth="220" spacing="4" styleClass="settings-sidebar">
+        <!-- Header -->
+        <VBox spacing="4">
+            <padding><Insets bottom="12"/></padding>
+            <Label text="Settings" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: #0F172A;"/>
+            <Label text="Manage your account preferences" style="-fx-font-size: 11.5px; -fx-text-fill: #94A3B8;"/>
+        </VBox>
+
+        <Separator style="-fx-opacity: 0.5;"/>
+        <padding><Insets top="8"/></padding>
+
+        <!-- Nav buttons -->
+        <VBox spacing="3" style="-fx-padding: 8 0 0 0;">
+            <Button fx:id="navProfile"      text="👤  My Profile"             maxWidth="Infinity" onAction="#showProfileSection"      styleClass="settings-nav-btn, settings-nav-btn-active"/>
+            <Button fx:id="navAccount"      text="🔑  Account"                maxWidth="Infinity" onAction="#showAccountSection"      styleClass="settings-nav-btn"/>
+            <Button fx:id="navPrivacy"      text="🔒  Privacy"                maxWidth="Infinity" onAction="#showPrivacySection"      styleClass="settings-nav-btn"/>
+            <Button fx:id="navSecurity"     text="🔑  Security &amp; Password" maxWidth="Infinity" onAction="#showSecuritySection"     styleClass="settings-nav-btn"/>
+            <Button fx:id="navNotifications" text="🔔  Notifications"         maxWidth="Infinity" onAction="#showNotificationsSection" styleClass="settings-nav-btn"/>
+            <Button fx:id="navAppearance"   text="🎨  Appearance"             maxWidth="Infinity" onAction="#showAppearanceSection"   styleClass="settings-nav-btn"/>
+            <!-- Admin-only section: hidden by default, shown via controller -->
+            <Button fx:id="navAdminPrefs"   text="⚙  Admin Preferences"       maxWidth="Infinity" onAction="#showAdminPrefsSection"  styleClass="settings-nav-btn" visible="false" managed="false"/>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- Back link -->
+        <Button fx:id="btnBackToDashboard" text="← Back to Dashboard" maxWidth="Infinity"
+                onAction="#handleBackToDashboard"
+                style="-fx-background-color: transparent; -fx-text-fill: #94A3B8; -fx-font-size: 12px; -fx-font-weight: 600; -fx-cursor: hand; -fx-alignment: BASELINE_LEFT; -fx-padding: 8 10; -fx-background-radius: 8px;"/>
+    </VBox>
+
+    <!-- ===================================================
+         RIGHT: Settings Content Area (all sections stacked, one visible at a time)
+         =================================================== -->
+    <ScrollPane HBox.hgrow="ALWAYS" fitToWidth="true" styleClass="settings-content-scroll">
+        <StackPane fx:id="settingsContent" styleClass="settings-content-pane">
+
+            <!-- ==============================================
+                 SECTION 1: MY PROFILE
+                 ============================================== -->
+            <VBox fx:id="sectionProfile" spacing="20" alignment="TOP_LEFT" visible="true">
+
+                <!-- Page Header -->
+                <VBox spacing="4">
+                    <Label text="My Profile" styleClass="settings-section-title"/>
+                    <Label text="Manage your personal information and profile details." styleClass="settings-section-subtitle"/>
+                </VBox>
+
+                <!-- Profile Card -->
+                <VBox spacing="20" styleClass="card">
+
+                    <!-- Avatar + Identity Row -->
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label fx:id="profileAvatarLabel" text="HD" styleClass="settings-avatar"/>
+                        <VBox spacing="6">
+                            <Label fx:id="profileDisplayName" text="Loading..." style="-fx-font-size: 20px; -fx-font-weight: 800; -fx-text-fill: #0F172A;"/>
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label fx:id="profileRoleBadge" text="STUDENT" styleClass="role-badge, role-badge-student"/>
+                                <Label fx:id="profileDeptLabel" text="Computer Science" style="-fx-text-fill: #64748B; -fx-font-size: 13px;"/>
+                            </HBox>
+                            <Label fx:id="profileEmailLabel" text="user@thapar.edu" style="-fx-text-fill: #94A3B8; -fx-font-size: 12px;"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnEditProfile" text="✏ Edit Profile" onAction="#handleEditProfile"
+                                styleClass="btn-outline" style="-fx-font-size: 12px; -fx-padding: 8 16;"/>
+                    </HBox>
+
+                    <Separator style="-fx-opacity: 0.4;"/>
+
+                    <!-- READ-ONLY fields (shown in view mode) -->
+                    <GridPane fx:id="profileViewMode" hgap="32" vgap="18">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        
+                        <!-- Row 0: Full Name & Phone -->
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="FULL NAME" styleClass="settings-field-label"/>
+                            <Label fx:id="viewFullName" text="—" styleClass="settings-info-label" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="PHONE NUMBER" styleClass="settings-field-label"/>
+                            <Label fx:id="viewPhone" text="—" styleClass="settings-info-label" maxWidth="Infinity"/>
+                        </VBox>
+                        
+                        <!-- Row 1: Institutional Email & Username -->
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="INSTITUTIONAL EMAIL" styleClass="settings-field-label"/>
+                            <Label fx:id="viewEmail" text="—" styleClass="settings-info-label" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="USERNAME / ACCOUNT ID" styleClass="settings-field-label"/>
+                            <Label fx:id="viewUsername" text="—" styleClass="settings-info-label" maxWidth="Infinity"/>
+                        </VBox>
+                        
+                        <!-- Row 2: Department & Student ID (Student ID hidden for Faculty & Admin) -->
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                            <Label text="DEPARTMENT" styleClass="settings-field-label"/>
+                            <Label fx:id="viewDepartment" text="—" styleClass="settings-info-label" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox fx:id="viewStudentIdBox" spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                            <Label text="STUDENT ID" styleClass="settings-field-label"/>
+                            <Label fx:id="viewStudentId" text="—" styleClass="settings-info-label" maxWidth="Infinity"/>
+                        </VBox>
+                    </GridPane>
+
+                    <!-- EDIT MODE (hidden by default) -->
+                    <GridPane fx:id="profileEditMode" hgap="32" vgap="18" visible="false" managed="false">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <!-- Row 0: Full Name & Phone -->
+                        <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="FULL NAME *" styleClass="settings-field-label"/>
+                            <TextField fx:id="editFullName" promptText="Enter your full name" styleClass="text-field" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="PHONE NUMBER" styleClass="settings-field-label"/>
+                            <TextField fx:id="editPhone" promptText="e.g. +91 98765 43210" styleClass="text-field" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <!-- Row 1: Department & Email info -->
+                        <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="DEPARTMENT *" styleClass="settings-field-label"/>
+                            <ComboBox fx:id="editDepartment" maxWidth="Infinity" styleClass="combo-box"/>
+                        </VBox>
+                        <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="INSTITUTIONAL EMAIL" styleClass="settings-field-label"/>
+                            <Label text="Cannot be changed — used for authentication" maxWidth="Infinity" styleClass="settings-info-label" style="-fx-text-fill: #94A3B8; -fx-font-size: 12px;"/>
+                        </VBox>
+
+                        <!-- Row 2: Status & Buttons spanning both columns -->
+                        <HBox spacing="12" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2" style="-fx-padding: 8 0 0 0;">
+                            <Label fx:id="profileSaveStatus" text="" style="-fx-font-size: 12px; -fx-font-weight: 700;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Cancel" onAction="#handleCancelEdit" styleClass="btn-outline" style="-fx-padding: 9 20;"/>
+                            <Button fx:id="btnSaveProfile" text="Save Changes" onAction="#handleSaveProfile" styleClass="btn-primary" style="-fx-padding: 9 24;"/>
+                        </HBox>
+                    </GridPane>
+
+                </VBox>
+            </VBox>
+
+            <!-- ==============================================
+                 SECTION 2: ACCOUNT
+                 ============================================== -->
+            <VBox fx:id="sectionAccount" spacing="20" alignment="TOP_LEFT" visible="false">
+
+                <VBox spacing="4">
+                    <Label text="Account" styleClass="settings-section-title"/>
+                    <Label text="Your account details, role, and access information." styleClass="settings-section-subtitle"/>
+                </VBox>
+
+                <!-- Account Information Card -->
+                <VBox spacing="16" styleClass="card">
+                    <Label text="Account Information" style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #0F172A;"/>
+                    <Separator style="-fx-opacity: 0.4;"/>
+                    <GridPane hgap="32" vgap="18">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        
+                        <!-- Row 0: Username & Email -->
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="ACCOUNT USERNAME" styleClass="settings-field-label"/>
+                            <Label fx:id="accUsername" text="—" styleClass="settings-info-label" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="REGISTERED EMAIL" styleClass="settings-field-label"/>
+                            <Label fx:id="accEmail" text="—" styleClass="settings-info-label" maxWidth="Infinity"/>
+                        </VBox>
+                        
+                        <!-- Row 1: Role & Member Since -->
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="ACCOUNT ROLE" styleClass="settings-field-label"/>
+                            <Label fx:id="accRole" text="—" styleClass="settings-info-label" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="MEMBER SINCE" styleClass="settings-field-label"/>
+                            <Label fx:id="accCreatedAt" text="—" styleClass="settings-info-label" maxWidth="Infinity"/>
+                        </VBox>
+                        
+                        <!-- Row 2: Department & Session Status -->
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                            <Label text="DEPARTMENT" styleClass="settings-field-label"/>
+                            <Label fx:id="accDepartment" text="—" styleClass="settings-info-label" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                            <Label text="SESSION STATUS" styleClass="settings-field-label"/>
+                            <Label text="● Active JWT Session (HMAC-SHA256)" maxWidth="Infinity" style="-fx-text-fill: #059669; -fx-font-size: 13px; -fx-font-weight: 600; -fx-padding: 9 14; -fx-background-color: #ECFDF5; -fx-background-radius: 8px; -fx-border-color: #A7F3D0; -fx-border-radius: 8px; -fx-border-width: 1px;"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+
+                <!-- Role Information Card -->
+                <VBox spacing="12" styleClass="card">
+                    <Label text="Role &amp; Permissions" style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #0F172A;"/>
+                    <Separator style="-fx-opacity: 0.4;"/>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label fx:id="accRoleBadge" text="STUDENT" styleClass="role-badge, role-badge-student"/>
+                        <VBox spacing="2">
+                            <Label fx:id="accRoleTitle" text="Student Account" style="-fx-font-weight: 700; -fx-text-fill: #0F172A;"/>
+                            <Label fx:id="accRoleDesc" text="Browse and book campus resources. View your reservations and notifications." style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                        </VBox>
+                    </HBox>
+                    <Label text="⚠ Roles are assigned by administrators. You cannot change your own role." style="-fx-text-fill: #92400E; -fx-font-size: 12px; -fx-background-color: #FFFBEB; -fx-background-radius: 8px; -fx-border-color: #FDE68A; -fx-border-radius: 8px; -fx-border-width: 1px; -fx-padding: 8 12;"/>
+                </VBox>
+
+                <!-- Change Password Card in Account Section -->
+                <VBox spacing="14" styleClass="card">
+                    <HBox alignment="CENTER_LEFT" spacing="16">
+                        <VBox spacing="3" HBox.hgrow="ALWAYS">
+                            <Label text="Password &amp; Credentials" style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #0F172A;"/>
+                            <Label text="Update your institutional login password to protect your account." style="-fx-text-fill: #64748B; -fx-font-size: 12.5px;"/>
+                            <Label text="Status: Active password set (Last verified)" style="-fx-text-fill: #059669; -fx-font-size: 12px; -fx-font-weight: 600; -fx-padding: 4 0 0 0;"/>
+                        </VBox>
+                        <Button text="🔑 Change Password" onAction="#handleGoToChangePassword" styleClass="btn-primary" style="-fx-padding: 10 20; -fx-font-size: 13px; -fx-font-weight: 700;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Sign Out / Danger Zone Card -->
+                <VBox spacing="14" styleClass="card">
+                    <Label text="Session Management" style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #0F172A;"/>
+                    <Separator style="-fx-opacity: 0.4;"/>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="Sign out of CampusFlow" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                            <Label text="This will end your current session. You will need to log in again." style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                        </VBox>
+                        <Button text="Sign Out" onAction="#handleLogout" styleClass="btn-danger" style="-fx-padding: 9 20;"/>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+
+            <!-- ==============================================
+                 SECTION 3: PRIVACY
+                 ============================================== -->
+            <VBox fx:id="sectionPrivacy" spacing="20" alignment="TOP_LEFT" visible="false">
+
+                <VBox spacing="4">
+                    <Label text="Privacy" styleClass="settings-section-title"/>
+                    <Label text="Control how your information is shared with other campus users." styleClass="settings-section-subtitle"/>
+                </VBox>
+
+                <VBox spacing="12" styleClass="card">
+                    <Label text="Profile Visibility" style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #0F172A;"/>
+                    <Separator style="-fx-opacity: 0.4;"/>
+
+                    <!-- Toggle rows -->
+                    <VBox fx:id="privToggleShowProfile" spacing="0" styleClass="settings-toggle-row">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                                <Label text="Show my profile to campus users" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                                <Label text="Other authenticated campus members can find and view your profile." style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                            </VBox>
+                            <CheckBox fx:id="toggleShowProfile" styleClass="toggle-switch"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox fx:id="privToggleShowDept" spacing="0" styleClass="settings-toggle-row">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                                <Label text="Show my department on my profile" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                                <Label text="Your department or faculty name will be visible to others on your profile." style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                            </VBox>
+                            <CheckBox fx:id="toggleShowDept" styleClass="toggle-switch"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox fx:id="privToggleShowContact" spacing="0" styleClass="settings-toggle-row">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                                <Label text="Share contact information with authorized users" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                                <Label text="Allows authorized staff to view your phone or contact details when necessary." style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                            </VBox>
+                            <CheckBox fx:id="toggleShowContact" styleClass="toggle-switch"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox fx:id="privToggleBookingName" spacing="0" styleClass="settings-toggle-row">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                                <Label text="Show my name in booking information" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                                <Label text="When others view resource bookings, your name may be shown as the booker." style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                            </VBox>
+                            <CheckBox fx:id="toggleBookingName" styleClass="toggle-switch"/>
+                        </HBox>
+                    </VBox>
+
+                </VBox>
+
+                <!-- Save Privacy -->
+                <HBox spacing="12" alignment="CENTER_RIGHT">
+                    <Label fx:id="privacySaveStatus" text="" style="-fx-font-size: 12px; -fx-font-weight: 700;"/>
+                    <Button text="Save Privacy Settings" onAction="#handleSavePrivacy" styleClass="btn-primary" style="-fx-padding: 10 24;"/>
+                </HBox>
+
+            </VBox>
+
+            <!-- ==============================================
+                 SECTION 4: SECURITY
+                 ============================================== -->
+            <VBox fx:id="sectionSecurity" spacing="20" alignment="TOP_LEFT" visible="false">
+
+                <VBox spacing="4">
+                    <Label text="Security" styleClass="settings-section-title"/>
+                    <Label text="Change your password and review your session security." styleClass="settings-section-subtitle"/>
+                </VBox>
+
+                <!-- Change Password Card -->
+                <VBox spacing="16" styleClass="card">
+                    <Label text="Change Password" style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #0F172A;"/>
+                    <Separator style="-fx-opacity: 0.4;"/>
+
+                    <HBox spacing="40">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="CURRENT PASSWORD" styleClass="settings-field-label"/>
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <PasswordField fx:id="currentPasswordField" promptText="Enter current password" styleClass="password-field" HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="btnToggleCurrentPwd" text="👁" onAction="#toggleCurrentPassword"
+                                        style="-fx-background-color: #F8FAFC; -fx-border-color: #CBD5E1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-cursor: hand; -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="40">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="NEW PASSWORD" styleClass="settings-field-label"/>
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <PasswordField fx:id="newPasswordField" promptText="At least 6 characters" styleClass="password-field" HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="btnToggleNewPwd" text="👁" onAction="#toggleNewPassword"
+                                        style="-fx-background-color: #F8FAFC; -fx-border-color: #CBD5E1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-cursor: hand; -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                            </HBox>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="CONFIRM NEW PASSWORD" styleClass="settings-field-label"/>
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <PasswordField fx:id="confirmPasswordField" promptText="Re-enter new password" styleClass="password-field" HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="btnToggleConfirmPwd" text="👁" onAction="#toggleConfirmPassword"
+                                        style="-fx-background-color: #F8FAFC; -fx-border-color: #CBD5E1; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-cursor: hand; -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Password strength hint -->
+                    <Label fx:id="passwordStrengthHint" text="" style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label fx:id="passwordSaveStatus" text="" style="-fx-font-size: 12px; -fx-font-weight: 700;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Update Password" onAction="#handleChangePassword" styleClass="btn-primary" style="-fx-padding: 10 24;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Security Information Card -->
+                <VBox spacing="14" styleClass="card">
+                    <Label text="Session &amp; Security Information" style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #0F172A;"/>
+                    <Separator style="-fx-opacity: 0.4;"/>
+                    <GridPane hgap="32" vgap="18">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                            <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="AUTHENTICATION TYPE" styleClass="settings-field-label"/>
+                            <Label text="JWT Stateless (HMAC-SHA256)" styleClass="settings-info-label" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="CURRENT SESSION" styleClass="settings-field-label"/>
+                            <Label text="● Active" maxWidth="Infinity" style="-fx-text-fill: #059669; -fx-font-weight: 700; -fx-padding: 9 14; -fx-background-color: #ECFDF5; -fx-background-radius: 8px; -fx-border-color: #A7F3D0; -fx-border-radius: 8px; -fx-border-width: 1px;"/>
+                        </VBox>
+                    </GridPane>
+                    <HBox spacing="40">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="CONCURRENCY PROTECTION" styleClass="settings-field-label"/>
+                            <Label text="Atomic Row Lock (SERIALIZABLE)" styleClass="settings-info-label"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="ESCALATION POLICY" styleClass="settings-field-label"/>
+                            <Label text="Automated HOD Escalation Active" styleClass="settings-info-label"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+
+            <!-- ==============================================
+                 SECTION 5: NOTIFICATIONS
+                 ============================================== -->
+            <VBox fx:id="sectionNotifications" spacing="20" alignment="TOP_LEFT" visible="false">
+
+                <VBox spacing="4">
+                    <Label text="Notifications" styleClass="settings-section-title"/>
+                    <Label text="Choose what notifications you want to receive and how." styleClass="settings-section-subtitle"/>
+                </VBox>
+
+                <!-- Notification Channels Card -->
+                <VBox spacing="14" styleClass="card">
+                    <Label text="Notification Channel" style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #0F172A;"/>
+                    <Separator style="-fx-opacity: 0.4;"/>
+                    <Label text="Choose how you want to receive your notifications:" style="-fx-text-fill: #64748B; -fx-font-size: 13px;"/>
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <RadioButton fx:id="radioInApp" text="🔔  In-App Notifications" style="-fx-font-weight: 600; -fx-text-fill: #0F172A;">
+                            <toggleGroup><ToggleGroup fx:id="channelGroup"/></toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="radioEmail" text="📧  Email Notifications" toggleGroup="$channelGroup" style="-fx-font-weight: 600; -fx-text-fill: #0F172A;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Notification Preferences Card -->
+                <VBox spacing="12" styleClass="card">
+                    <Label text="Notification Preferences" style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #0F172A;"/>
+                    <Separator style="-fx-opacity: 0.4;"/>
+
+                    <VBox styleClass="settings-toggle-row">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                                <Label text="Booking Confirmation" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                                <Label text="Get notified when your booking is confirmed by the system." style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                            </VBox>
+                            <CheckBox fx:id="toggleNotifyConfirm" styleClass="toggle-switch"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox styleClass="settings-toggle-row">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                                <Label text="Approval / Rejection Updates" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                                <Label text="Receive alerts when your booking is approved or rejected by an admin." style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                            </VBox>
+                            <CheckBox fx:id="toggleNotifyApproval" styleClass="toggle-switch"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox styleClass="settings-toggle-row">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                                <Label text="Booking Cancellations" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                                <Label text="Get notified when any of your bookings are cancelled." style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                            </VBox>
+                            <CheckBox fx:id="toggleNotifyCancel" styleClass="toggle-switch"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox styleClass="settings-toggle-row">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                                <Label text="Booking Reminders" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                                <Label text="Receive reminders before your upcoming scheduled bookings." style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                            </VBox>
+                            <CheckBox fx:id="toggleNotifyReminders" styleClass="toggle-switch"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox styleClass="settings-toggle-row">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                                <Label text="Resource Availability Alerts" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                                <Label text="Get notified when a resource you are interested in becomes available." style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                            </VBox>
+                            <CheckBox fx:id="toggleNotifyAvailability" styleClass="toggle-switch"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox styleClass="settings-toggle-row">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                                <Label text="Campus Announcements" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                                <Label text="Receive important campus-wide announcements and policy updates." style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                            </VBox>
+                            <CheckBox fx:id="toggleNotifyAnnouncements" styleClass="toggle-switch"/>
+                        </HBox>
+                    </VBox>
+
+                </VBox>
+
+                <!-- Save Notifications -->
+                <HBox spacing="12" alignment="CENTER_RIGHT">
+                    <Label fx:id="notifSaveStatus" text="" style="-fx-font-size: 12px; -fx-font-weight: 700;"/>
+                    <Button text="Save Notification Preferences" onAction="#handleSaveNotifications" styleClass="btn-primary" style="-fx-padding: 10 24;"/>
+                </HBox>
+
+            </VBox>
+
+            <!-- ==============================================
+                 SECTION 6: APPEARANCE
+                 ============================================== -->
+            <VBox fx:id="sectionAppearance" spacing="20" alignment="TOP_LEFT" visible="false">
+
+                <VBox spacing="4">
+                    <Label text="Appearance" styleClass="settings-section-title"/>
+                    <Label text="Choose how CampusFlow looks. Your preference is saved to your account." styleClass="settings-section-subtitle"/>
+                </VBox>
+
+                <VBox spacing="20" styleClass="card">
+                    <Label text="Theme" style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #0F172A;"/>
+                    <Separator style="-fx-opacity: 0.4;"/>
+
+                    <HBox spacing="16">
+                        <!-- Light Theme Card -->
+                        <VBox fx:id="themeCardLight" spacing="12" alignment="CENTER" styleClass="theme-card" onMouseClicked="#handleSelectLight">
+                            <!-- Mini preview of Light -->
+                            <VBox spacing="4" style="-fx-background-color: #F8FAFC; -fx-background-radius: 8px; -fx-padding: 10; -fx-pref-width: 90; -fx-pref-height: 60; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-border-width: 1px;">
+                                <HBox style="-fx-background-color: #111827; -fx-background-radius: 4px; -fx-pref-height: 12;"/>
+                                <VBox spacing="3" style="-fx-padding: 4 0 0 0;">
+                                    <HBox style="-fx-background-color: #FFFFFF; -fx-background-radius: 3px; -fx-pref-height: 8;"/>
+                                    <HBox style="-fx-background-color: #F1F5F9; -fx-background-radius: 3px; -fx-pref-height: 8;"/>
+                                </VBox>
+                            </VBox>
+                            <Label text="☀ Light" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                            <Label fx:id="lightSelectedBadge" text="✓ Selected" style="-fx-font-size: 11px; -fx-text-fill: #B91C1C; -fx-font-weight: 700;" visible="false" managed="false"/>
+                        </VBox>
+
+                        <!-- Dark Theme Card -->
+                        <VBox fx:id="themeCardDark" spacing="12" alignment="CENTER" styleClass="theme-card" onMouseClicked="#handleSelectDark">
+                            <VBox spacing="4" style="-fx-background-color: #0F172A; -fx-background-radius: 8px; -fx-padding: 10; -fx-pref-width: 90; -fx-pref-height: 60; -fx-border-color: #374151; -fx-border-radius: 8px; -fx-border-width: 1px;">
+                                <HBox style="-fx-background-color: #1F2937; -fx-background-radius: 4px; -fx-pref-height: 12;"/>
+                                <VBox spacing="3" style="-fx-padding: 4 0 0 0;">
+                                    <HBox style="-fx-background-color: #374151; -fx-background-radius: 3px; -fx-pref-height: 8;"/>
+                                    <HBox style="-fx-background-color: #1F2937; -fx-background-radius: 3px; -fx-pref-height: 8;"/>
+                                </VBox>
+                            </VBox>
+                            <Label text="🌙 Dark" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                            <Label fx:id="darkSelectedBadge" text="✓ Selected" style="-fx-font-size: 11px; -fx-text-fill: #B91C1C; -fx-font-weight: 700;" visible="false" managed="false"/>
+                        </VBox>
+
+                        <!-- System Theme Card -->
+                        <VBox fx:id="themeCardSystem" spacing="12" alignment="CENTER" styleClass="theme-card" onMouseClicked="#handleSelectSystem">
+                            <VBox spacing="4" style="-fx-background-radius: 8px; -fx-padding: 10; -fx-pref-width: 90; -fx-pref-height: 60; -fx-border-color: #E2E8F0; -fx-border-radius: 8px; -fx-border-width: 1px; -fx-background-color: linear-gradient(to right, #F8FAFC 50%, #0F172A 50%);">
+                                <HBox style="-fx-background-color: rgba(185,28,28,0.5); -fx-background-radius: 4px; -fx-pref-height: 12;"/>
+                                <VBox spacing="3" style="-fx-padding: 4 0 0 0;">
+                                    <HBox style="-fx-background-color: rgba(255,255,255,0.4); -fx-background-radius: 3px; -fx-pref-height: 8;"/>
+                                    <HBox style="-fx-background-color: rgba(100,116,139,0.4); -fx-background-radius: 3px; -fx-pref-height: 8;"/>
+                                </VBox>
+                            </VBox>
+                            <Label text="🖥 System" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                            <Label fx:id="systemSelectedBadge" text="✓ Selected" style="-fx-font-size: 11px; -fx-text-fill: #B91C1C; -fx-font-weight: 700;" visible="false" managed="false"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label text="✓ Instant live preview active. Selection applies immediately across the entire application." style="-fx-text-fill: #10B981; -fx-font-size: 12px; -fx-font-weight: 600;"/>
+
+                    <HBox spacing="12" alignment="CENTER_RIGHT">
+                        <Label fx:id="appearanceSaveStatus" text="" style="-fx-font-size: 12px; -fx-font-weight: 700;"/>
+                        <Button text="Save Appearance" onAction="#handleSaveAppearance" styleClass="btn-primary" style="-fx-padding: 10 24;"/>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+
+            <!-- ==============================================
+                 SECTION 7: ADMIN PREFERENCES (admin-only)
+                 ============================================== -->
+            <VBox fx:id="sectionAdminPrefs" spacing="20" alignment="TOP_LEFT" visible="false">
+
+                <VBox spacing="4">
+                    <Label text="Admin Preferences" styleClass="settings-section-title"/>
+                    <Label text="Application-level configuration options available to administrators only." styleClass="settings-section-subtitle"/>
+                </VBox>
+
+                <VBox spacing="16" styleClass="card">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="Admin Configuration" style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #0F172A;"/>
+                        <Label text="ADMIN ONLY" style="-fx-background-color: #FFF1F2; -fx-text-fill: #B91C1C; -fx-font-size: 10px; -fx-font-weight: 700; -fx-background-radius: 6px; -fx-padding: 2 8; -fx-border-color: #FECDD3; -fx-border-radius: 6px; -fx-border-width: 1px;"/>
+                    </HBox>
+                    <Separator style="-fx-opacity: 0.4;"/>
+
+                    <VBox styleClass="settings-toggle-row">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <VBox HBox.hgrow="ALWAYS" spacing="2">
+                                <Label text="Require approval for all bookings" style="-fx-font-weight: 700; -fx-text-fill: #0F172A; -fx-font-size: 13px;"/>
+                                <Label text="When enabled, every booking from every user requires explicit admin approval before confirmation." style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                            </VBox>
+                            <CheckBox fx:id="toggleAdminRequireApproval" styleClass="toggle-switch"/>
+                        </HBox>
+                    </VBox>
+
+                    <HBox spacing="40" alignment="CENTER_LEFT">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="SLA AUTO-ESCALATION (HOURS)" styleClass="settings-field-label"/>
+                            <Spinner fx:id="adminEscalationHours" editable="true"
+                                     style="-fx-background-radius: 10px; -fx-border-radius: 10px;" prefWidth="140">
+                                <valueFactory>
+                                    <SpinnerValueFactory.IntegerSpinnerValueFactory min="1" max="168" initialValue="24"/>
+                                </valueFactory>
+                            </Spinner>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="" styleClass="settings-field-label"/>
+                            <Label text="Bookings not actioned within this window are automatically escalated to the next level." style="-fx-text-fill: #64748B; -fx-font-size: 12px; -fx-wrap-text: true;"/>
+                        </VBox>
+                    </HBox>
+
+                </VBox>
+
+                <!-- Save Admin Prefs -->
+                <HBox spacing="12" alignment="CENTER_RIGHT">
+                    <Label fx:id="adminPrefsSaveStatus" text="" style="-fx-font-size: 12px; -fx-font-weight: 700;"/>
+                    <Button text="Save Admin Preferences" onAction="#handleSaveAdminPrefs" styleClass="btn-primary" style="-fx-padding: 10 24;"/>
+                </HBox>
+
+            </VBox>
+
+        </StackPane>
+    </ScrollPane>
+
+</HBox>

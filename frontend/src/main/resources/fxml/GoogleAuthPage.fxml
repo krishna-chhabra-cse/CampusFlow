@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.campus.client.controller.GoogleAuthController"
+      style="-fx-background-color: #131314;" prefHeight="700.0" prefWidth="960.0">
+
+    <!-- Top Bar: Google Logo + "Sign in with Google" -->
+    <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-padding: 24px 36px 12px 36px;">
+        <Label text="G" style="-fx-font-family: 'Segoe UI', sans-serif; -fx-font-weight: 900; -fx-font-size: 20px; -fx-text-fill: #4285F4;" />
+        <Label text="Sign in with Google" style="-fx-text-fill: #E3E3E3; -fx-font-size: 14px; -fx-font-weight: 500;" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="✕" onAction="#handleCancel"
+                style="-fx-background-color: transparent; -fx-text-fill: #8E918F; -fx-font-size: 16px; -fx-cursor: hand;" />
+    </HBox>
+
+    <!-- Main Content Area: Split Two-Column Layout (Matching Google Dark Theme) -->
+    <HBox spacing="40.0" alignment="CENTER" VBox.vgrow="ALWAYS" style="-fx-padding: 20px 48px;">
+
+        <!-- Left Column: Heading -->
+        <VBox alignment="CENTER_LEFT" spacing="12.0" prefWidth="380.0">
+            <Label text="Choose an account"
+                   style="-fx-font-size: 36px; -fx-font-weight: 400; -fx-text-fill: #E3E3E3; -fx-letter-spacing: -0.5px;" />
+            <HBox spacing="6.0" alignment="CENTER_LEFT">
+                <Label text="to continue to" style="-fx-font-size: 16px; -fx-text-fill: #C4C7C5;" />
+                <Label text="CampusFlow" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #A8C7FA;" />
+            </HBox>
+
+            <Region prefHeight="40.0" />
+
+            <!-- Status / Feedback -->
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <ProgressIndicator fx:id="loadingSpinner" prefWidth="20.0" prefHeight="20.0" visible="false" />
+                <Label fx:id="statusLabel" wrapText="true"
+                       style="-fx-text-fill: #F2B8B5; -fx-font-size: 13px; -fx-font-weight: 500;" />
+            </HBox>
+        </VBox>
+
+        <!-- Right Column: Account List (Interactive Cards) -->
+        <VBox prefWidth="440.0" spacing="0.0" alignment="CENTER"
+              style="-fx-background-color: #1E1F20; -fx-background-radius: 18px; -fx-padding: 8px 0px; -fx-border-color: #333538; -fx-border-radius: 18px;">
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" maxHeight="450.0"
+                        style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+                <VBox fx:id="accountsContainer" spacing="0.0">
+
+                    <!-- Account 1: Student -->
+                    <HBox alignment="CENTER_LEFT" spacing="16.0" onMouseClicked="#handleSelectStudent"
+                          style="-fx-padding: 14px 24px; -fx-cursor: hand; -fx-background-color: transparent;"
+                          styleClass="google-account-row">
+                        <StackPane prefWidth="40.0" prefHeight="40.0"
+                                   style="-fx-background-color: #795548; -fx-background-radius: 50%;">
+                            <Label text="H" style="-fx-text-fill: #FFFFFF; -fx-font-weight: 700; -fx-font-size: 17px;" />
+                        </StackPane>
+                        <VBox spacing="2.0">
+                            <Label text="Riya Verma" style="-fx-text-fill: #E3E3E3; -fx-font-weight: 600; -fx-font-size: 14px;" />
+                            <Label text="student3@thapar.edu" style="-fx-text-fill: #8E918F; -fx-font-size: 12.5px;" />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="Student" style="-fx-background-color: #2D3139; -fx-text-fill: #A8C7FA; -fx-padding: 3px 8px; -fx-background-radius: 8px; -fx-font-size: 11px;" />
+                    </HBox>
+                    <Separator style="-fx-background-color: #2D3139; -fx-opacity: 0.3;" />
+
+                    <!-- Account 2: Aarav Patel (Student 1) -->
+                    <HBox alignment="CENTER_LEFT" spacing="16.0" onMouseClicked="#handleSelectStudent1"
+                          style="-fx-padding: 14px 24px; -fx-cursor: hand; -fx-background-color: transparent;"
+                          styleClass="google-account-row">
+                        <StackPane prefWidth="40.0" prefHeight="40.0"
+                                   style="-fx-background-color: #3F51B5; -fx-background-radius: 50%;">
+                            <Label text="A" style="-fx-text-fill: #FFFFFF; -fx-font-weight: 700; -fx-font-size: 17px;" />
+                        </StackPane>
+                        <VBox spacing="2.0">
+                            <Label text="Aarav Patel" style="-fx-text-fill: #E3E3E3; -fx-font-weight: 600; -fx-font-size: 14px;" />
+                            <Label text="student1@thapar.edu" style="-fx-text-fill: #8E918F; -fx-font-size: 12.5px;" />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="Student" style="-fx-background-color: #2D3139; -fx-text-fill: #A8C7FA; -fx-padding: 3px 8px; -fx-background-radius: 8px; -fx-font-size: 11px;" />
+                    </HBox>
+                    <Separator style="-fx-background-color: #2D3139; -fx-opacity: 0.3;" />
+
+                    <!-- Account 3: Dr. Ramesh Kumar (Faculty) -->
+                    <HBox alignment="CENTER_LEFT" spacing="16.0" onMouseClicked="#handleSelectFaculty"
+                          style="-fx-padding: 14px 24px; -fx-cursor: hand; -fx-background-color: transparent;"
+                          styleClass="google-account-row">
+                        <StackPane prefWidth="40.0" prefHeight="40.0"
+                                   style="-fx-background-color: #00897B; -fx-background-radius: 50%;">
+                            <Label text="R" style="-fx-text-fill: #FFFFFF; -fx-font-weight: 700; -fx-font-size: 17px;" />
+                        </StackPane>
+                        <VBox spacing="2.0">
+                            <Label text="Dr. Ramesh Kumar" style="-fx-text-fill: #E3E3E3; -fx-font-weight: 600; -fx-font-size: 14px;" />
+                            <Label text="faculty1@thapar.edu" style="-fx-text-fill: #8E918F; -fx-font-size: 12.5px;" />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="Faculty" style="-fx-background-color: #2D3139; -fx-text-fill: #C4EED0; -fx-padding: 3px 8px; -fx-background-radius: 8px; -fx-font-size: 11px;" />
+                    </HBox>
+                    <Separator style="-fx-background-color: #2D3139; -fx-opacity: 0.3;" />
+
+                    <!-- Account 4: Prof. Rajesh Sharma (HOD) -->
+                    <HBox alignment="CENTER_LEFT" spacing="16.0" onMouseClicked="#handleSelectHOD"
+                          style="-fx-padding: 14px 24px; -fx-cursor: hand; -fx-background-color: transparent;"
+                          styleClass="google-account-row">
+                        <StackPane prefWidth="40.0" prefHeight="40.0"
+                                   style="-fx-background-color: #E65100; -fx-background-radius: 50%;">
+                            <Label text="S" style="-fx-text-fill: #FFFFFF; -fx-font-weight: 700; -fx-font-size: 17px;" />
+                        </StackPane>
+                        <VBox spacing="2.0">
+                            <Label text="Prof. Rajesh Sharma" style="-fx-text-fill: #E3E3E3; -fx-font-weight: 600; -fx-font-size: 14px;" />
+                            <Label text="hod1@thapar.edu" style="-fx-text-fill: #8E918F; -fx-font-size: 12.5px;" />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="HOD" style="-fx-background-color: #2D3139; -fx-text-fill: #FFDDAE; -fx-padding: 3px 8px; -fx-background-radius: 8px; -fx-font-size: 11px;" />
+                    </HBox>
+                    <Separator style="-fx-background-color: #2D3139; -fx-opacity: 0.3;" />
+
+                    <!-- Account 5: System Admin -->
+                    <HBox alignment="CENTER_LEFT" spacing="16.0" onMouseClicked="#handleSelectAdmin"
+                          style="-fx-padding: 14px 24px; -fx-cursor: hand; -fx-background-color: transparent;"
+                          styleClass="google-account-row">
+                        <StackPane prefWidth="40.0" prefHeight="40.0"
+                                   style="-fx-background-color: #C2185B; -fx-background-radius: 50%;">
+                            <Label text="A" style="-fx-text-fill: #FFFFFF; -fx-font-weight: 700; -fx-font-size: 17px;" />
+                        </StackPane>
+                        <VBox spacing="2.0">
+                            <Label text="System Administrator" style="-fx-text-fill: #E3E3E3; -fx-font-weight: 600; -fx-font-size: 14px;" />
+                            <Label text="admin@thapar.edu" style="-fx-text-fill: #8E918F; -fx-font-size: 12.5px;" />
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="Admin" style="-fx-background-color: #2D3139; -fx-text-fill: #F2B8B5; -fx-padding: 3px 8px; -fx-background-radius: 8px; -fx-font-size: 11px;" />
+                    </HBox>
+                    <Separator style="-fx-background-color: #2D3139; -fx-opacity: 0.3;" />
+
+                    <!-- Account 6: Use another account -->
+                    <HBox alignment="CENTER_LEFT" spacing="16.0" onMouseClicked="#handleUseAnotherAccount"
+                          style="-fx-padding: 14px 24px; -fx-cursor: hand; -fx-background-color: transparent;"
+                          styleClass="google-account-row">
+                        <StackPane prefWidth="40.0" prefHeight="40.0"
+                                   style="-fx-border-color: #8E918F; -fx-border-width: 1.5px; -fx-border-radius: 50%;">
+                            <Label text="👤" style="-fx-text-fill: #E3E3E3; -fx-font-size: 15px;" />
+                        </StackPane>
+                        <Label text="Use another account" style="-fx-text-fill: #E3E3E3; -fx-font-weight: 500; -fx-font-size: 14px;" />
+                    </HBox>
+
+                </VBox>
+            </ScrollPane>
+
+            <!-- Bottom Disclaimer -->
+            <VBox style="-fx-padding: 16px 24px 8px 24px;">
+                <Label text="Before using this app, you can review CampusFlow's Privacy Policy and Terms of Service."
+                       wrapText="true" style="-fx-text-fill: #8E918F; -fx-font-size: 12px; -fx-line-spacing: 2px;" />
+            </VBox>
+
+        </VBox>
+
+    </HBox>
+
+    <!-- Bottom Footer (Language & Help Links) -->
+    <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-padding: 14px 48px;">
+        <Label text="English (United States)" style="-fx-text-fill: #8E918F; -fx-font-size: 12px;" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Hyperlink text="Help" style="-fx-text-fill: #8E918F; -fx-font-size: 12px; -fx-padding: 0;" />
+        <Hyperlink text="Privacy" style="-fx-text-fill: #8E918F; -fx-font-size: 12px; -fx-padding: 0;" />
+        <Hyperlink text="Terms" style="-fx-text-fill: #8E918F; -fx-font-size: 12px; -fx-padding: 0;" />
+    </HBox>
+
+</VBox>

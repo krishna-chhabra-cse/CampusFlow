@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.campus.client.controller.LoginController"
+      alignment="TOP_CENTER" spacing="16.0"
+      style="-fx-background-color: #F9FAFB;" prefHeight="740.0" prefWidth="920.0">
+
+    <!-- Top Navigation Header with "Built by TIET students" Pill Badge -->
+    <HBox alignment="CENTER_RIGHT" prefWidth="920.0">
+        <padding>
+            <Insets top="18.0" right="28.0" left="28.0" bottom="6.0" />
+        </padding>
+        <Region HBox.hgrow="ALWAYS" />
+        <HBox alignment="CENTER" spacing="6.0"
+              style="-fx-background-color: #FFFFFF; -fx-border-color: #FECACA; -fx-border-radius: 20px; -fx-background-radius: 20px; -fx-padding: 6px 14px; -fx-effect: dropshadow(gaussian, rgba(185, 28, 28, 0.06), 6, 0, 0, 2);">
+            <Label text="🎓" style="-fx-font-size: 13px;" />
+            <Label text="Built by TIET students" style="-fx-text-fill: #B91C1C; -fx-font-weight: 700; -fx-font-size: 12px;" />
+        </HBox>
+    </HBox>
+
+    <Region prefHeight="8.0" />
+
+    <!-- Centered Card Container (Clerk / RateProf Style) -->
+    <VBox alignment="CENTER" maxWidth="460.0" spacing="18.0"
+          style="-fx-background-color: #FFFFFF; -fx-border-color: #E5E7EB; -fx-border-radius: 24px; -fx-background-radius: 24px; -fx-border-width: 1.2px; -fx-padding: 34px 38px; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 24, 0, 0, 6);">
+
+        <!-- University Crimson Logo ("ti") -->
+        <HBox alignment="CENTER">
+            <VBox alignment="CENTER" prefWidth="54.0" prefHeight="54.0"
+                  style="-fx-background-color: #B91C1C; -fx-background-radius: 14px; -fx-effect: dropshadow(gaussian, rgba(185, 28, 28, 0.25), 10, 0, 0, 3);">
+                <Label text="ti" style="-fx-text-fill: #FFFFFF; -fx-font-weight: 900; -fx-font-size: 26px; -fx-letter-spacing: -1px;" />
+            </VBox>
+        </HBox>
+
+        <!-- Title & Subtitle -->
+        <VBox alignment="CENTER" spacing="5.0">
+            <Label text="Sign in to CampusFlow" style="-fx-font-size: 21px; -fx-font-weight: 800; -fx-text-fill: #111827; -fx-letter-spacing: -0.4px;" />
+            <Label text="Use your @thapar.edu account" style="-fx-font-size: 13px; -fx-text-fill: #6B7280;" />
+        </VBox>
+
+        <!-- "Continue with Google" SSO Button -->
+        <Button text="Continue with Google" onAction="#handleGoogleLogin"
+                maxWidth="Infinity" prefHeight="44.0"
+                style="-fx-background-color: #FFFFFF; -fx-border-color: #E5E7EB; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-border-width: 1.2px; -fx-font-weight: 600; -fx-font-size: 13.5px; -fx-text-fill: #374151; -fx-cursor: hand;">
+            <graphic>
+                <HBox alignment="CENTER" spacing="6.0">
+                    <Label text="G" style="-fx-font-weight: 900; -fx-font-size: 15px; -fx-text-fill: #4285F4;" />
+                    <Region prefWidth="4.0" />
+                </HBox>
+            </graphic>
+        </Button>
+
+        <!-- "or" Divider -->
+        <HBox alignment="CENTER" spacing="12.0">
+            <Separator HBox.hgrow="ALWAYS" opacity="0.6" />
+            <Label text="or" style="-fx-text-fill: #9CA3AF; -fx-font-size: 12px; -fx-font-weight: 500;" />
+            <Separator HBox.hgrow="ALWAYS" opacity="0.6" />
+        </HBox>
+
+        <!-- Field 1: Email Address with [Last used] Badge -->
+        <VBox spacing="6.0" alignment="CENTER_LEFT">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Email address" style="-fx-font-weight: 600; -fx-text-fill: #1F2937; -fx-font-size: 13px;" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="Last used"
+                       style="-fx-background-color: #F3F4F6; -fx-border-color: #E5E7EB; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-padding: 2px 8px; -fx-font-size: 11px; -fx-text-fill: #6B7280; -fx-font-weight: 500;" />
+            </HBox>
+            <TextField fx:id="usernameField" promptText="student4@thapar.edu" prefHeight="44.0"
+                       style="-fx-background-color: #EFF6FF; -fx-border-color: #BFDBFE; -fx-border-width: 1.2px; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-padding: 10px 14px; -fx-font-size: 13.5px; -fx-text-fill: #1E3A8A;" />
+        </VBox>
+
+        <!-- Field 2: Password with "Forgot password?" Link -->
+        <VBox spacing="6.0" alignment="CENTER_LEFT">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Password" style="-fx-font-weight: 600; -fx-text-fill: #1F2937; -fx-font-size: 13px;" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Hyperlink text="Forgot password?" onAction="#handleForgotPassword"
+                           style="-fx-text-fill: #B91C1C; -fx-font-size: 12px; -fx-font-weight: 600; -fx-padding: 0;" />
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="6.0">
+                <StackPane HBox.hgrow="ALWAYS">
+                    <PasswordField fx:id="passwordField" promptText="Enter Your Password" prefHeight="44.0" maxWidth="Infinity"
+                                   style="-fx-background-color: #EFF6FF; -fx-border-color: #BFDBFE; -fx-border-width: 1.2px; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-padding: 10px 14px; -fx-font-size: 13.5px; -fx-text-fill: #1E3A8A;" />
+                    <TextField fx:id="passwordTextField" promptText="Enter Your Password" prefHeight="44.0" maxWidth="Infinity" visible="false" managed="false"
+                               style="-fx-background-color: #EFF6FF; -fx-border-color: #BFDBFE; -fx-border-width: 1.2px; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-padding: 10px 14px; -fx-font-size: 13.5px; -fx-text-fill: #1E3A8A;" />
+                </StackPane>
+                <Button fx:id="togglePasswordButton" text="👁" onAction="#handleTogglePassword"
+                        prefHeight="44.0" styleClass="btn-outline"
+                        style="-fx-padding: 8px 12px; -fx-font-size: 13px; -fx-background-radius: 10px; -fx-border-radius: 10px;" />
+            </HBox>
+        </VBox>
+
+        <!-- Status / Feedback -->
+        <HBox alignment="CENTER" spacing="8.0">
+            <ProgressIndicator fx:id="loadingSpinner" prefWidth="18.0" prefHeight="18.0" visible="false" />
+            <Label fx:id="statusLabel" textFill="#DC2626" wrapText="true" style="-fx-font-size: 12px; -fx-font-weight: 600;" />
+        </HBox>
+
+        <!-- Primary "Continue ▶" CTA Button (Crimson Red #B91C1C) -->
+        <Button fx:id="loginButton" text="Continue  ▸" onAction="#handleLogin"
+                maxWidth="Infinity" prefHeight="46.0"
+                style="-fx-background-color: #B91C1C; -fx-text-fill: #FFFFFF; -fx-font-weight: 700; -fx-font-size: 14.5px; -fx-background-radius: 10px; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(185, 28, 28, 0.28), 10, 0, 0, 3);" />
+    </VBox>
+
+    <!-- Bottom Links (Matching Screenshot) -->
+    <VBox alignment="CENTER" spacing="8.0" maxWidth="460.0">
+        <HBox alignment="CENTER" spacing="24.0">
+            <Hyperlink text="Forgot Password?" onAction="#handleForgotPassword"
+                       style="-fx-text-fill: #B91C1C; -fx-font-size: 12.5px; -fx-font-weight: 700;" />
+            <HBox alignment="CENTER" spacing="4.0">
+                <Label text="New to portal?" style="-fx-text-fill: #4B5563; -fx-font-size: 12.5px;" />
+                <Hyperlink text="Sign Up" onAction="#handleSignUp"
+                           style="-fx-text-fill: #B91C1C; -fx-font-size: 12.5px; -fx-font-weight: 700;" />
+            </HBox>
+        </HBox>
+
+        <Label text="Only @thapar.edu accounts can join. Protected by Atomic Row Locking &amp; SLA Daemon."
+               style="-fx-text-fill: #9CA3AF; -fx-font-size: 11px;" />
+    </VBox>
+
+</VBox>

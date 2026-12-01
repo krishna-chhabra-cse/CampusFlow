@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.campus.client.controller.FacultyDashboardController"
+            prefHeight="820.0" prefWidth="1260.0" styleClass="main-content-area">
+
+    <!-- Left Modern Sidebar Navigation (Consistent with Student Dashboard) -->
+    <left>
+        <VBox prefWidth="260.0" spacing="12.0" styleClass="sidebar">
+            <!-- App Brand Container -->
+            <VBox spacing="6.0" styleClass="sidebar-logo-container">
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <VBox alignment="CENTER" prefWidth="32.0" prefHeight="32.0"
+                          style="-fx-background-color: #B91C1C; -fx-background-radius: 8px;">
+                        <Label text="⚖" style="-fx-font-size: 15px; -fx-text-fill: #FFFFFF;" />
+                    </VBox>
+                    <Label text="CampusFlow" styleClass="sidebar-title" />
+                </HBox>
+                <Label text="Faculty Workspace &amp; Allocations" styleClass="sidebar-subtitle" />
+            </VBox>
+
+            <Separator opacity="0.1" style="-fx-background-color: #94A3B8;" />
+
+            <!-- Nav Items -->
+            <VBox spacing="5.0">
+                <Button fx:id="btnOverview" text="📊  Dashboard Overview" onAction="#showOverviewTab" maxWidth="Infinity" styleClass="nav-button, nav-button-active" />
+                <Button fx:id="btnSearch" text="🔍  Discovery &amp; Booking" onAction="#showSearchTab" maxWidth="Infinity" styleClass="nav-button" />
+                <Button fx:id="btnMyBookings" text="📋  My Reservations" onAction="#showMyBookingsTab" maxWidth="Infinity" styleClass="nav-button" />
+                <Button fx:id="btnApprovals" text="⚖  Pending Approvals" onAction="#showApprovalsTab" maxWidth="Infinity" styleClass="nav-button" />
+                <Button fx:id="btnNotifications" text="🔔  Notification Center" onAction="#showNotificationsTab" maxWidth="Infinity" styleClass="nav-button" />
+                <Button fx:id="btnSettings" text="⚙  Profile &amp; Settings" onAction="#handleSettings" maxWidth="Infinity" styleClass="nav-button" />
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <!-- Faculty Privilege Badge -->
+            <VBox spacing="4.0" style="-fx-background-color: rgba(185, 28, 28, 0.08); -fx-background-radius: 10px; -fx-padding: 10px; -fx-border-color: rgba(185, 28, 28, 0.2); -fx-border-radius: 10px;">
+                <HBox alignment="CENTER_LEFT" spacing="6.0">
+                    <Label text="🟢" style="-fx-font-size: 9px;" />
+                    <Label text="FACULTY PRIVILEGED ACCESS" style="-fx-text-fill: #FECDD3; -fx-font-size: 10px; -fx-font-weight: 700; -fx-letter-spacing: 0.5px;" />
+                </HBox>
+                <Label text="Instant Classroom &amp; Lab Booking" style="-fx-text-fill: #94A3B8; -fx-font-size: 10.5px;" />
+            </VBox>
+
+            <!-- User Profile Card -->
+            <VBox spacing="10.0" styleClass="user-profile-card">
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label fx:id="avatarBadgeLabel" text="FK" styleClass="avatar-badge" />
+                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                        <Label fx:id="userNameLabel" text="Dr. Ramesh Kumar" style="-fx-text-fill: #FFFFFF; -fx-font-weight: 700; -fx-font-size: 13px;" />
+                        <Label fx:id="userRoleLabel" text="Faculty • Computer Science" style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" />
+                    </VBox>
+                </HBox>
+                <Button text="Sign Out" onAction="#handleLogout" maxWidth="Infinity" styleClass="btn-outline"
+                        style="-fx-background-color: rgba(255,255,255,0.06); -fx-text-fill: #E2E8F0; -fx-border-color: rgba(255,255,255,0.12); -fx-padding: 7px;" />
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- Center Content -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="main-content-area">
+
+            <!-- ========================================================
+                 TAB 1: COMPLETE FACULTY DASHBOARD OVERVIEW
+                 ======================================================== -->
+            <ScrollPane fx:id="overviewScrollPane" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                        style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+                <VBox fx:id="overviewView" spacing="22.0">
+                    <padding>
+                        <Insets bottom="28.0" left="28.0" right="28.0" top="24.0" />
+                    </padding>
+
+                    <!-- SECTION A: Welcome Header Banner -->
+                    <VBox spacing="8.0" style="-fx-background-color: linear-gradient(to right, #FFFFFF, #FFF1F2); -fx-border-color: #FECDD3; -fx-border-width: 1.2px; -fx-border-radius: 18px; -fx-background-radius: 18px; -fx-padding: 22px 26px; -fx-effect: dropshadow(gaussian, rgba(185, 28, 28, 0.05), 14, 0, 0, 3);">
+                        <HBox alignment="CENTER_LEFT" spacing="16.0">
+                            <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <Label fx:id="welcomeTitleLabel" text="Welcome back, Professor!"
+                                           style="-fx-font-size: 21px; -fx-font-weight: 800; -fx-text-fill: #0F172A; -fx-letter-spacing: -0.4px;" />
+                                    <Label text="FACULTY"
+                                           style="-fx-background-color: #B91C1C; -fx-text-fill: #FFFFFF; -fx-font-size: 10px; -fx-font-weight: 800; -fx-padding: 3px 8px; -fx-background-radius: 12px;" />
+                                </HBox>
+                                <Label text="Book classrooms, research laboratories, seminar halls, and review pending student reservations."
+                                       styleClass="card-subtitle" />
+                            </VBox>
+                            <VBox alignment="CENTER_RIGHT" spacing="6.0">
+                                <Label fx:id="currentDateLabel" text="📅 Friday, Nov 20, 2026"
+                                       style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 20px; -fx-background-radius: 20px; -fx-padding: 5px 12px; -fx-font-size: 11.5px; -fx-text-fill: #475569; -fx-font-weight: 600;" />
+                                <Button text="+ Book Resource Now" onAction="#showSearchTab" styleClass="btn-primary"
+                                        style="-fx-font-size: 12.5px; -fx-padding: 8px 16px;" />
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- SECTION B: Four Statistics Cards -->
+                    <HBox spacing="16.0">
+                        <!-- Card 1: Total Resources -->
+                        <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="metric-card">
+                            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                <Label text="🏢" style="-fx-font-size: 14px;" />
+                                <Label text="TOTAL RESOURCES" styleClass="metric-title" />
+                            </HBox>
+                            <Label fx:id="statTotalResources" text="17" styleClass="metric-number" style="-fx-text-fill: #0F172A;" />
+                            <Label text="Classrooms, labs &amp; auditoriums" style="-fx-font-size: 11.5px; -fx-text-fill: #64748B;" />
+                        </VBox>
+
+                        <!-- Card 2: Available Resources -->
+                        <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="metric-card" style="-fx-border-color: #A7F3D0;">
+                            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                <Label text="🟢" style="-fx-font-size: 14px;" />
+                                <Label text="AVAILABLE NOW" styleClass="metric-title" style="-fx-text-fill: #065F46;" />
+                            </HBox>
+                            <Label fx:id="statAvailableResources" text="12" styleClass="metric-number" style="-fx-text-fill: #059669;" />
+                            <Label text="Open for immediate booking" style="-fx-font-size: 11.5px; -fx-text-fill: #10B981;" />
+                        </VBox>
+
+                        <!-- Card 3: My Active Reservations -->
+                        <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="metric-card" style="-fx-border-color: #FECDD3;">
+                            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                <Label text="📋" style="-fx-font-size: 14px;" />
+                                <Label text="MY RESERVATIONS" styleClass="metric-title" style="-fx-text-fill: #991B1B;" />
+                            </HBox>
+                            <Label fx:id="statReservedResources" text="2" styleClass="metric-number" style="-fx-text-fill: #B91C1C;" />
+                            <Label text="Active faculty allocations" style="-fx-font-size: 11.5px; -fx-text-fill: #E11D48;" />
+                        </VBox>
+
+                        <!-- Card 4: Pending Approvals -->
+                        <VBox spacing="6.0" HBox.hgrow="ALWAYS" styleClass="metric-card" style="-fx-border-color: #FDE68A;">
+                            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                <Label text="⚖" style="-fx-font-size: 14px;" />
+                                <Label text="PENDING APPROVALS" styleClass="metric-title" style="-fx-text-fill: #92400E;" />
+                            </HBox>
+                            <Label fx:id="statPendingApprovals" text="3" styleClass="metric-number" style="-fx-text-fill: #D97706;" />
+                            <Label text="Student requests needing review" style="-fx-font-size: 11.5px; -fx-text-fill: #F59E0B;" />
+                        </VBox>
+                    </HBox>
+
+                    <!-- SECTION C: Quick Actions Bar -->
+                    <HBox spacing="12.0">
+                        <Button onAction="#showSearchTab" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="quick-action-tile">
+                            <graphic>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <StackPane prefWidth="36.0" prefHeight="36.0" style="-fx-background-color: #FEE2E2; -fx-border-color: #FECACA; -fx-border-radius: 8px; -fx-background-radius: 8px;">
+                                        <Label text="🔍" style="-fx-font-size: 16px; -fx-text-fill: #B91C1C;" />
+                                    </StackPane>
+                                    <VBox spacing="1.0" alignment="CENTER_LEFT">
+                                        <Label text="Browse All Spaces" style="-fx-font-weight: 700; -fx-font-size: 12.5px; -fx-text-fill: #0F172A;" />
+                                        <Label text="Classrooms, labs, halls" style="-fx-font-size: 10.5px; -fx-text-fill: #64748B;" />
+                                    </VBox>
+                                </HBox>
+                            </graphic>
+                        </Button>
+
+                        <Button onAction="#showSearchTab" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="quick-action-tile">
+                            <graphic>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <StackPane prefWidth="36.0" prefHeight="36.0" style="-fx-background-color: #FEF3C7; -fx-border-color: #FDE68A; -fx-border-radius: 8px; -fx-background-radius: 8px;">
+                                        <Label text="🏛" style="-fx-font-size: 16px; -fx-text-fill: #D97706;" />
+                                    </StackPane>
+                                    <VBox spacing="1.0" alignment="CENTER_LEFT">
+                                        <Label text="Book Lecture Hall / Lab" style="-fx-font-weight: 700; -fx-font-size: 12.5px; -fx-text-fill: #0F172A;" />
+                                        <Label text="Select date, slot &amp; purpose" style="-fx-font-size: 10.5px; -fx-text-fill: #64748B;" />
+                                    </VBox>
+                                </HBox>
+                            </graphic>
+                        </Button>
+
+                        <Button onAction="#showMyBookingsTab" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="quick-action-tile">
+                            <graphic>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <StackPane prefWidth="36.0" prefHeight="36.0" style="-fx-background-color: #EDE9FE; -fx-border-color: #DDD6FE; -fx-border-radius: 8px; -fx-background-radius: 8px;">
+                                        <Label text="📋" style="-fx-font-size: 16px; -fx-text-fill: #7C3AED;" />
+                                    </StackPane>
+                                    <VBox spacing="1.0" alignment="CENTER_LEFT">
+                                        <Label text="My Reservations &amp; History" style="-fx-font-weight: 700; -fx-font-size: 12.5px; -fx-text-fill: #0F172A;" />
+                                        <Label text="Cancel / vacate active slots" style="-fx-font-size: 10.5px; -fx-text-fill: #64748B;" />
+                                    </VBox>
+                                </HBox>
+                            </graphic>
+                        </Button>
+
+                        <Button onAction="#showApprovalsTab" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="quick-action-tile">
+                            <graphic>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <StackPane prefWidth="36.0" prefHeight="36.0" style="-fx-background-color: #DCFCE7; -fx-border-color: #BBF7D0; -fx-border-radius: 8px; -fx-background-radius: 8px;">
+                                        <Label text="⚖" style="-fx-font-size: 16px; -fx-text-fill: #16A34A;" />
+                                    </StackPane>
+                                    <VBox spacing="1.0" alignment="CENTER_LEFT">
+                                        <Label text="Review Approvals" style="-fx-font-weight: 700; -fx-font-size: 12.5px; -fx-text-fill: #0F172A;" />
+                                        <Label text="Student booking queue" style="-fx-font-size: 10.5px; -fx-text-fill: #64748B;" />
+                                    </VBox>
+                                </HBox>
+                            </graphic>
+                        </Button>
+                    </HBox>
+
+                    <!-- SECTION D: Split Layout (Featured Spaces & Quick Reservations Table) -->
+                    <HBox spacing="18.0">
+                        <!-- Featured Campus Facilities Table -->
+                        <VBox spacing="12.0" HBox.hgrow="ALWAYS" styleClass="card">
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                    <Label text="Campus Resources Available For Booking" styleClass="card-title" />
+                                    <Label text="Double-booking prevented by transaction-level row locks." styleClass="card-subtitle" />
+                                </VBox>
+                                <Button text="Book Space" onAction="#handleBookFromOverview" styleClass="btn-primary" style="-fx-font-size: 12px; -fx-padding: 6px 14px;" />
+                            </HBox>
+                            <TableView fx:id="overviewResourceTable" prefHeight="260.0" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="colResName" text="RESOURCE NAME" prefWidth="250.0" />
+                                    <TableColumn fx:id="colResType" text="CATEGORY" prefWidth="130.0" />
+                                    <TableColumn fx:id="colResCapacity" text="CAPACITY" prefWidth="90.0" />
+                                    <TableColumn fx:id="colResLocation" text="CAMPUS LOCATION" prefWidth="190.0" />
+                                </columns>
+                            </TableView>
+                        </VBox>
+
+                        <!-- Right Panel: Faculty Booking Policy & SLA -->
+                        <VBox spacing="14.0" prefWidth="340.0">
+                            <!-- Policy Card -->
+                            <VBox spacing="10.0" styleClass="card" style="-fx-background-color: #FFF1F2; -fx-border-color: #FECDD3;">
+                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                    <Label text="ℹ" style="-fx-font-size: 14px; -fx-text-fill: #B91C1C;" />
+                                    <Label text="Faculty Booking Guidelines" style="-fx-font-weight: 800; -fx-text-fill: #881337; -fx-font-size: 13px;" />
+                                </HBox>
+                                <Label text="• Classrooms &amp; seminar halls can be booked up to 8 hours in advance." style="-fx-font-size: 11.5px; -fx-text-fill: #4C0519; -fx-line-spacing: 2px;" wrapText="true" />
+                                <Label text="• Release/vacate spaces immediately after finishing lectures to free availability." style="-fx-font-size: 11.5px; -fx-text-fill: #4C0519; -fx-line-spacing: 2px;" wrapText="true" />
+                                <Label text="• Pending student approval requests auto-escalate to HOD after 24 hours SLA." style="-fx-font-size: 11.5px; -fx-text-fill: #4C0519; -fx-line-spacing: 2px;" wrapText="true" />
+                            </VBox>
+
+                            <!-- Quick Action Card -->
+                            <VBox spacing="10.0" styleClass="card">
+                                <Label text="Need An Auditorium?" styleClass="card-title" />
+                                <Label text="Reserve Dr. A.P.J. Abdul Kalam Auditorium or Vikram Sarabhai Space Tech complex for seminars." styleClass="card-subtitle" wrapText="true" />
+                                <Button text="Search Seminar Halls" onAction="#showSearchTab" maxWidth="Infinity" styleClass="btn-outline" />
+                            </VBox>
+                        </VBox>
+                    </HBox>
+
+                </VBox>
+            </ScrollPane>
+
+            <!-- ========================================================
+                 TAB 2: MY RESERVATIONS & HISTORY (With Cancel & Vacate)
+                 ======================================================== -->
+            <VBox fx:id="myBookingsView" spacing="16.0" visible="false">
+                <padding>
+                    <Insets bottom="26.0" left="28.0" right="28.0" top="24.0" />
+                </padding>
+
+                <!-- Header Card -->
+                <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="card">
+                    <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                        <Label text="Faculty Reservations &amp; Booking History" styleClass="card-title" />
+                        <Label text="Track confirmed lecture slots, cancel bookings, or vacate resources when completed." styleClass="card-subtitle" />
+                    </VBox>
+
+                    <!-- Filter Pill -->
+                    <HBox alignment="CENTER" spacing="8.0">
+                        <Label text="Status:" style="-fx-font-size: 12.5px; -fx-text-fill: #475569; -fx-font-weight: 600;" />
+                        <ComboBox fx:id="reservationStatusFilter" prefWidth="150.0" promptText="Filter Status" />
+                    </HBox>
+
+                    <Button text="⟳ Refresh" onAction="#refreshMyBookings" styleClass="btn-outline" />
+                </HBox>
+
+                <!-- Bookings Table -->
+                <VBox VBox.vgrow="ALWAYS" spacing="12.0" styleClass="card">
+                    <TableView fx:id="bookingsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colCode" text="BOOKING CODE" prefWidth="160.0" />
+                            <TableColumn fx:id="colResource" text="RESOURCE NAME" prefWidth="240.0" />
+                            <TableColumn fx:id="colPurpose" text="PURPOSE" prefWidth="220.0" />
+                            <TableColumn fx:id="colSlot" text="TIME WINDOW" prefWidth="200.0" />
+                            <TableColumn fx:id="colStatus" text="STATUS" prefWidth="130.0" />
+                        </columns>
+                    </TableView>
+
+                    <!-- Bottom Action Controls -->
+                    <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                        <Label text="Selected Booking Actions:" style="-fx-font-size: 12px; -fx-text-fill: #64748B; -fx-font-weight: 600;" />
+                        <Button fx:id="btnVacateResource" text="🔓 Vacate / Release Resource" onAction="#handleVacateBooking" styleClass="btn-outline"
+                                style="-fx-text-fill: #059669; -fx-border-color: #A7F3D0;" disable="true" />
+                        <Button fx:id="cancelBookingButton" text="✕ Cancel Booking" onAction="#handleCancelBooking" styleClass="btn-danger" disable="true" />
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- ========================================================
+                 TAB 3: NOTIFICATION CENTER
+                 ======================================================== -->
+            <VBox fx:id="notificationsView" spacing="18.0" visible="false">
+                <padding>
+                    <Insets bottom="26.0" left="28.0" right="28.0" top="24.0" />
+                </padding>
+                <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="card">
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label text="Faculty Notification Center" styleClass="card-title" />
+                        <Label text="Real-time alerts, SLA escalation warnings, and student reservation approvals." styleClass="card-subtitle" />
+                    </VBox>
+                    <Button fx:id="markAllReadButton" text="✓ Mark All as Read" onAction="#handleMarkAllRead" styleClass="btn-outline" />
+                </HBox>
+
+                <VBox VBox.vgrow="ALWAYS" styleClass="card">
+                    <ListView fx:id="notificationsList" VBox.vgrow="ALWAYS" />
+                </VBox>
+            </VBox>
+
+        </StackPane>
+    </center>
+</BorderPane>

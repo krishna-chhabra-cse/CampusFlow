@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: campus-resource-allocation-backend
+
+  datasource:
+    # Default to embedded H2 for instant out-of-the-box evaluation; easily switched to MySQL in production
+    url: ${DB_URL:jdbc:h2:mem:campusdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 15
+      minimum-idle: 5
+      idle-timeout: 30000
+      pool-name: CampusHikariPool
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+# Custom Application & SLA Settings
+campus:
+  jwt:
+    secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+    expiration-ms: 86400000 # 24 hours
+  sla:
+    default-timeout-minutes: 60 # Standard approval SLA
+    check-interval-ms: 30000 # Scheduler runs every 30 seconds to catch expired SLAs
+  storage:
+    snapshot-dir: ./snapshots
+    report-dir: ./reports
+
+logging:
+  level:
+    root: INFO
+    com.campus: DEBUG
+    org.springframework.jdbc.core.JdbcTemplate: DEBUG
+  file:
+    name: logs/campus-allocation.log

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.campus.client.controller.HODDashboardController"
+            prefHeight="800.0" prefWidth="1220.0">
+
+    <!-- Modern Left Sidebar -->
+    <left>
+        <VBox prefWidth="265.0" spacing="14.0" styleClass="sidebar">
+            <VBox spacing="6.0" styleClass="sidebar-logo-container">
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label text="🏛" style="-fx-font-size: 18px;" />
+                    <Label text="HOD DESK" styleClass="sidebar-title" />
+                </HBox>
+                <Label text="SLA Escalations &amp; Analytics" styleClass="sidebar-subtitle" />
+            </VBox>
+
+            <Separator opacity="0.1" style="-fx-background-color: #94A3B8;" />
+
+            <VBox spacing="6.0">
+                <Button fx:id="btnAnalytics" text="📊  Analytics &amp; Snapshots" onAction="#showAnalyticsTab" maxWidth="Infinity" styleClass="nav-button, nav-button-active" />
+                <Button fx:id="btnEscalations" text="⚡  Escalated Tasks Queue" onAction="#showEscalationsTab" maxWidth="Infinity" styleClass="nav-button" />
+                <Button fx:id="btnAllBookings" text="📋  All Campus Bookings" onAction="#showAllBookingsTab" maxWidth="Infinity" styleClass="nav-button" />
+                <Button fx:id="btnAudit" text="🛡  Compliance Audit Trail" onAction="#showAuditTab" maxWidth="Infinity" styleClass="nav-button" />
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <!-- User Profile Card -->
+            <VBox spacing="10.0" styleClass="user-profile-card">
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label text="RS" styleClass="avatar-badge" />
+                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                        <Label fx:id="userNameLabel" text="Prof. Rajesh Sharma" style="-fx-text-fill: #FFFFFF; -fx-font-weight: 700; -fx-font-size: 13px;" />
+                        <Label fx:id="userRoleLabel" text="HOD • Computer Science" style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;" />
+                    </VBox>
+                </HBox>
+                <Button text="Sign Out" onAction="#handleLogout" maxWidth="Infinity" styleClass="btn-outline"
+                        style="-fx-background-color: rgba(255,255,255,0.06); -fx-text-fill: #E2E8F0; -fx-border-color: rgba(255,255,255,0.12); -fx-padding: 7px;" />
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- Center Content -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="main-content-area">
+            <VBox fx:id="allBookingsView" spacing="18.0" visible="false">
+                <padding>
+                    <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+                </padding>
+                <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="card">
+                    <VBox HBox.hgrow="ALWAYS" spacing="4.0">
+                        <Label text="All Campus Resource Reservations" styleClass="card-title" />
+                        <Label text="Comprehensive schedule of student and faculty reservations across departments." styleClass="card-subtitle" />
+                    </VBox>
+                    <Button text="⟳ Refresh" onAction="#refreshAllBookings" styleClass="btn-outline" />
+                </HBox>
+
+                <VBox VBox.vgrow="ALWAYS" styleClass="card">
+                    <TableView fx:id="allBookingsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colCode" text="CODE" prefWidth="120.0" />
+                            <TableColumn fx:id="colResource" text="RESOURCE NAME" prefWidth="200.0" />
+                            <TableColumn fx:id="colUser" text="REQUESTER" prefWidth="140.0" />
+                            <TableColumn fx:id="colPurpose" text="PURPOSE" prefWidth="180.0" />
+                            <TableColumn fx:id="colSlot" text="TIME WINDOW" prefWidth="190.0" />
+                            <TableColumn fx:id="colAttendees" text="ATTENDEES" prefWidth="90.0" />
+                            <TableColumn fx:id="colStatus" text="STATUS" prefWidth="120.0" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>
