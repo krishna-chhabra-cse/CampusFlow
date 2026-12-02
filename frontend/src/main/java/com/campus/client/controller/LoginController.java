@@ -34,7 +34,7 @@ public class LoginController {
 
     @FXML
     public void initialize() {
-        usernameField.setText("student4@thapar.edu");
+        usernameField.setText("abc_be24+clerk_test@thapar.edu");
         passwordField.setText("password123");
         passwordTextField.setText("password123");
 
@@ -54,7 +54,7 @@ public class LoginController {
     @FXML
     public void handleGoogleLogin(ActionEvent event) {
         String sessionId = UUID.randomUUID().toString();
-        String ssoUrl = "http://localhost:8080/google-sso.html?session=" + sessionId;
+        String ssoUrl = com.campus.client.api.ApiClient.SERVER_URL + "/google-sso.html?session=" + sessionId;
 
         statusLabel.setStyle("-fx-text-fill: #1E3A8A; -fx-font-weight: 600;");
         statusLabel.setText("🌐 Opening Google Sign-In in your browser...");

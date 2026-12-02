@@ -22,7 +22,15 @@ import java.util.Map;
  */
 public class ApiClient {
 
-    private static final String BASE_URL = "http://localhost:8080/api";
+    /** Server root, e.g. https://campusflow.onrender.com. Override with -Dcampus.server=... or env CAMPUS_SERVER. */
+    public static final String SERVER_URL = resolveServerUrl();
+    private static final String BASE_URL = SERVER_URL + "/api";
+
+    private static String resolveServerUrl() {
+        String v = System.getProperty("campus.server", System.getenv("CAMPUS_SERVER"));
+        if (v == null || v.isBlank()) v = "http://localhost:8080";
+        return v.endsWith("/") ? v.substring(0, v.length() - 1) : v;
+    }
     private static ApiClient instance;
 
     private final HttpClient httpClient;

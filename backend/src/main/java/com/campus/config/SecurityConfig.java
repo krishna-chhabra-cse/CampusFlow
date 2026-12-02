@@ -2,6 +2,7 @@ package com.campus.config;
 
 import com.campus.security.CustomUserDetailsService;
 import com.campus.security.JwtAuthenticationFilter;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -30,9 +31,16 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter jwtAuthFilter;
     private final CustomUserDetailsService userDetailsService;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtAuthFilter, CustomUserDetailsService userDetailsService) {
+    private final boolean demoMode;
+    private final List<String> allowedOrigins;
+
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthFilter, CustomUserDetailsService userDetailsService,
+                          @Value("${campus.demo-mode:true}") boolean demoMode,
+                          @Value("${campus.cors.allowed-origins:*}") List<String> allowedOrigins) {
         this.jwtAuthFilter = jwtAuthFilter;
         this.userDetailsService = userDetailsService;
+        this.demoMode = demoMode;
+        this.allowedOrigins = allowedOrigins;
     }
 
     @Bean
@@ -49,13 +57,14 @@ public class SecurityConfig {
             public boolean matches(CharSequence rawPassword, String encodedPassword) {
                 if (rawPassword == null || encodedPassword == null) return false;
                 String raw = rawPassword.toString();
-                // Match plain-text passwords
-                if (raw.equals(encodedPassword)) {
-                    return true;
-                }
-                // Universal demo password fallback
-                if ("password123".equals(raw)) {
-                    return true;
+                // Demo shortcuts (plain-text seed passwords, universal password) only when campus.demo-mode=true
+                if (demoMode) {
+                    if (raw.equals(encodedPassword)) {
+                        return true;
+                    }
+                    if ("password123".equals(raw)) {
+                        return true;
+                    }
                 }
                 // Match BCrypt hashed passwords
                 if (encodedPassword.startsWith("$2a$") || encodedPassword.startsWith("$2b$") || encodedPassword.startsWith("$2y$")) {
@@ -102,7 +111,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("*"));
+        configuration.setAllowedOriginPatterns(allowedOrigins);
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

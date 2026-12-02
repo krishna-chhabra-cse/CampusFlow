@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   application:
@@ -26,7 +26,10 @@ spring:
 # Custom Application & SLA Settings
 campus:
   jwt:
-    secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970} # override JWT_SECRET in any public deployment
+  demo-mode: ${DEMO_MODE:true} # true = plain-text seed passwords and universal 'password123' accepted; set false for real use
+  cors:
+    allowed-origins: ${CORS_ORIGINS:*} # comma-separated list
     expiration-ms: 86400000 # 24 hours
   sla:
     default-timeout-minutes: 60 # Standard approval SLA

@@ -1,0 +1,6 @@
+**/target
+**/logs
+**/.git
+frontend/src
+*.pdf
+*.log
