@@ -23,6 +23,8 @@ The application combines a high-performance **Spring Boot 3.2 (Java 21) REST bac
 5. **Demonstration of All 13 Java Syllabus Topics:**
    - Built to demonstrate every topic in code. See [JAVA_SYLLABUS_MAPPING.md](JAVA_SYLLABUS_MAPPING.md) and [JAVA_CONCEPT_DEMOS.md](JAVA_CONCEPT_DEMOS.md).
 
+📄 **Project report:** [docs/CampusFlow_Mini_Project_Report.pdf](docs/CampusFlow_Mini_Project_Report.pdf) (UCS553 mini project, Thapar Institute).
+
 ---
 
 ## 🏗 Architecture & Technologies
