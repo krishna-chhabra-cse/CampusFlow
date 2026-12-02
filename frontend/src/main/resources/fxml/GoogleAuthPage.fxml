@@ -47,8 +47,8 @@
                         style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
                 <VBox fx:id="accountsContainer" spacing="0.0">
 
-                    <!-- Account 1: Student -->
-                    <HBox alignment="CENTER_LEFT" spacing="16.0" onMouseClicked="#handleSelectStudent"
+                    <!-- Account 1: Haritika (Student) -->
+                    <HBox alignment="CENTER_LEFT" spacing="16.0" onMouseClicked="#handleSelectHaritika"
                           style="-fx-padding: 14px 24px; -fx-cursor: hand; -fx-background-color: transparent;"
                           styleClass="google-account-row">
                         <StackPane prefWidth="40.0" prefHeight="40.0"
@@ -56,8 +56,8 @@
                             <Label text="H" style="-fx-text-fill: #FFFFFF; -fx-font-weight: 700; -fx-font-size: 17px;" />
                         </StackPane>
                         <VBox spacing="2.0">
-                            <Label text="Riya Verma" style="-fx-text-fill: #E3E3E3; -fx-font-weight: 600; -fx-font-size: 14px;" />
-                            <Label text="student3@thapar.edu" style="-fx-text-fill: #8E918F; -fx-font-size: 12.5px;" />
+                            <Label text="Haritika Droch" style="-fx-text-fill: #E3E3E3; -fx-font-weight: 600; -fx-font-size: 14px;" />
+                            <Label text="hharitika_be24@thapar.edu" style="-fx-text-fill: #8E918F; -fx-font-size: 12.5px;" />
                         </VBox>
                         <Region HBox.hgrow="ALWAYS" />
                         <Label text="Student" style="-fx-background-color: #2D3139; -fx-text-fill: #A8C7FA; -fx-padding: 3px 8px; -fx-background-radius: 8px; -fx-font-size: 11px;" />

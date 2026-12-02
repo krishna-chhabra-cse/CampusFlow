@@ -6,6 +6,21 @@ The application combines a high-performance **Spring Boot 3.2 (Java 21) REST bac
 
 ---
 
+## 🌐 Live Demo (Backend)
+
+The Spring Boot backend is deployed on Render (free tier, Docker):
+
+**https://campusflow-backend-lv6j.onrender.com**
+
+- Health check: `GET /api/auth/health` returns `{"status":"UP"}`.
+- The free instance sleeps when idle, so the **first request can take about a minute** to wake it.
+- The demo uses in-memory H2, so **data resets whenever the service restarts**.
+- This is a demo deployment: `DEMO_MODE=true` keeps the plain-text seed passwords and the `password123` shortcut (see credentials below). Do not use real passwords.
+- To point the JavaFX desktop client at it, start it with `-Dcampus.server=https://campusflow-backend-lv6j.onrender.com` (or set the env var `CAMPUS_SERVER`). The default is `http://localhost:8080`.
+- Deployment config: `backend/Dockerfile` and `render.yaml`. Env vars: `JWT_SECRET`, `DEMO_MODE`, `CORS_ORIGINS`.
+
+---
+
 ## 🌟 Key Engineering Features
 
 1. **Four Role-Based Access Portals:**

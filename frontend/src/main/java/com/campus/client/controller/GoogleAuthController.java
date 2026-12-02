@@ -27,8 +27,8 @@ public class GoogleAuthController {
     }
 
     @FXML
-    public void handleSelectStudent(MouseEvent event) {
-        authenticateWithGoogle("student3@thapar.edu");
+    public void handleSelectHaritika(MouseEvent event) {
+        authenticateWithGoogle("hharitika_be24@thapar.edu");
     }
 
     @FXML
